@@ -16,16 +16,13 @@ spring:
   kafka:
     bootstrap-servers: localhost:9092
 
-  # Producer configuration
-  producer:
-    key-serializer: org.apache.kafka.common.serialization.StringSerializer
-    value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
-
-    # Reliability settings
-    acks: all
-    retries: 10
-    properties:
-      enable.idempotence: true
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      retries: 10
+      properties:
+        enable.idempotence: true
 
 server:
   port: 8081
