@@ -1,4 +1,7 @@
 spring:
+  application:
+    name: Notification-Service
+
   datasource:
     url: jdbc:postgresql://localhost:5432/linkedIn_notification_db
     username: postgres
@@ -13,27 +16,28 @@ spring:
         dialect: org.hibernate.dialect.PostgreSQLDialect
 
   kafka:
-  bootstrap-servers: localhost:9092
+    bootstrap-servers: localhost:9092
 
-  consumer:
-    group-id: notification-service-group
-    auto-offset-reset: earliest
-    enable-auto-commit: false
+    consumer:
+      group-id: notification-service-group
+      auto-offset-reset: earliest
+      enable-auto-commit: false
 
-    key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-    value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
 
-    properties:
-      spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
 
-      spring.json.trusted.packages: "com.sandeep.linkedInProject.NotificationService.event"
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
 
-      spring.json.use.type.headers: false
+        spring.json.trusted.packages: "com.sandeep.linkedInProject.NotificationService.event"
 
-      spring.json.value.default.type: com.sandeep.linkedInProject.NotificationService.event.PostCreated
+        spring.json.use.type.headers: false
 
-  listener:
-    ack-mode: record
+        spring.json.value.default.type: com.sandeep.linkedInProject.NotificationService.event.PostCreated
+
+    listener:
+      ack-mode: record
 
 server:
   port: 8085
