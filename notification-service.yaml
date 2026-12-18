@@ -31,11 +31,6 @@ spring:
         spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
 
         spring.json.trusted.packages: "com.sandeep.linkedInProject.NotificationService.event"
-
-        spring.json.use.type.headers: false
-
-        spring.json.value.default.type: com.sandeep.linkedInProject.NotificationService.event.PostCreated
-
     listener:
       ack-mode: record
 
