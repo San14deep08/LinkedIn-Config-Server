@@ -23,6 +23,7 @@ spring:
                 - Path=/api/v1/posts/**
               filters:
                 - StripPrefix=2
+                - name: Authentication
 
             - id: Connection-Service
               uri: lb://CONNECTION-SERVICE
@@ -30,6 +31,7 @@ spring:
                 - Path=/api/v1/connections/**
               filters:
                 - StripPrefix=2
+                - name: Authentication
 
             - id: Notification-Service
               uri: lb://NOTIFICATION-SERVICE
@@ -37,6 +39,7 @@ spring:
                 - Path=/api/v1/notifications/**
               filters:
                 - StripPrefix=2
+                - name: Authentication
 
 server:
   port: 8084
